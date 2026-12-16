@@ -596,6 +596,8 @@ function render(hero: HTMLElement, { data: d, goals, goalsLoaded, serverWeeks, l
   const cover = banner?.url || (coal?.cover ?? (goalsLoaded || !coal ? d.cover : undefined));
   hero.style.setProperty('--coal', c?.color ?? '#00babc');
   hero.classList.toggle('custom-banner', !!banner);
+  // GIF/WebP banners can animate: every frame would re-run the blur under each glass element (see hero.css).
+  hero.classList.toggle('animated-banner', !!banner && /\.(gif|webp)$/i.test(banner.url));
   const pos = banner?.position ?? DEFAULT_BANNER_POSITION;
   hero.style.setProperty('--cover-pos', `${pos.x}% ${pos.y}%`);
   hero.style.setProperty('--cover-zoom', String(pos.zoom));
