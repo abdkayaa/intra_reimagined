@@ -436,6 +436,8 @@ function render(hero: HTMLElement, { data: d, goals, goalsLoaded, serverWeeks, l
   const cover = banner || (coal?.cover ?? (goalsLoaded || !coal ? d.cover : undefined));
   hero.style.setProperty('--coal', c?.color ?? '#00babc');
   hero.classList.toggle('custom-banner', !!banner);
+  // GIF/WebP banners can animate: every frame would re-run the blur under each glass card (see hero.css).
+  hero.classList.toggle('animated-banner', !!banner && /\.(gif|webp)$/i.test(banner));
   if (cover || goalsLoaded) hero.style.setProperty('--cover', cover ? `url("${cover}")` : 'none');
 
   // ── deadline: next milestone (or blackhole while on probation) ──
